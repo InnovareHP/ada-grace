@@ -1,86 +1,85 @@
 import Image from "next/image";
 import Link from "next/link";
 
+const CAREERS_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSf8n0dUHhYWlZvwpYX11j5zMX4ZujVlkJGJA8gs9IXMS_tQkQ/viewform";
+const MAPS_URL = "https://g.co/kgs/BamD616";
+
 export default function HeroSection() {
   return (
-    <div className="relative min-h-screen flex flex-col font-sans">
-
-      {/* Top Banner */}
-      <div className="bg-[#2EB3D5] py-3 px-8 flex justify-end z-20">
+    <header className="relative flex min-h-screen flex-col bg-navy text-white">
+      {/* Top bar */}
+      <div className="relative z-20 flex justify-end bg-cyan px-8 py-3">
         <Link
-          href="https://docs.google.com/forms/d/e/1FAIpQLSf8n0dUHhYWlZvwpYX11j5zMX4ZujVlkJGJA8gs9IXMS_tQkQ/viewform"
-          className="text-white font-bold text-sm tracking-widest hover:underline underline-offset-4 underline"
+          href={CAREERS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sm font-bold uppercase tracking-widest underline underline-offset-4 hover:opacity-80"
         >
-          CAREERS
+          Careers
         </Link>
       </div>
 
       {/* Hero */}
-      <section className="relative flex-grow flex items-center justify-center overflow-hidden">
+      <section className="relative flex flex-grow items-center justify-center overflow-hidden">
+        <Image
+          src="/images/ada-grace-afc-home-exterior.webp"
+          alt="Ada Grace adult foster care home exterior at 855 Maplehill Avenue SE, Ada, Michigan"
+          fill
+          priority
+          quality={40}
+          sizes="100vw"
+          className="object-cover opacity-[0.23]"
+        />
 
-        {/* Background */}
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/images/width_1280.webp"
-            alt="Ada Grace Exterior"
-            fill
-            priority
-            className="object-cover brightness-75"
-          />
-          <div className="absolute inset-0 bg-[#1a365d]/70" />
-        </div>
-
-        {/* Content */}
-        <div className="relative z-10 max-w-6xl w-full px-6 text-white">
-          
-          <p className="text-center tracking-[0.35em] text-2xl mb-10 uppercase">
-            Welcome To
+        <div className="relative z-10 w-full max-w-7xl px-6 py-16">
+          <p className="mb-10 text-center text-xl font-bold uppercase tracking-[0.35em] sm:text-2xl lg:mb-12 lg:text-3xl">
+            Welcome to
           </p>
 
-          <div className="flex flex-col md:flex-row items-center justify-center gap-12">
-
-            {/* Logo Column */}
-            <div className="flex flex-col items-center">
-              <div className="relative w-32 h-32 md:w-40 md:h-40">
-                <Image
-                  src="/images/icon.png"
-                  alt="SMW Care Services Logo"
-                  fill
-                  className="object-contain"
-                  priority
-                />
-              </div>
-
-              <p className="mt-3 text-xl tracking-widest uppercase opacity-90">
+          <div className="flex flex-col items-center justify-center gap-12 md:flex-row lg:gap-16">
+            {/* Logo */}
+            <div className="flex shrink-0 flex-col items-center">
+              <Image
+                src="/images/logo-hero.png"
+                alt="SMW Care Services logo"
+                width={362}
+                height={380}
+                priority
+                className="h-auto w-36 md:w-44 lg:w-52 xl:w-60"
+              />
+              <p className="mt-4 whitespace-nowrap font-display text-xl uppercase tracking-widest lg:text-2xl">
                 SMW Care Services
               </p>
             </div>
 
-            {/* Text Column */}
+            {/* Title */}
             <div className="text-center md:text-left">
-              <h1 className="text-5xl md:text-7xl font-serif tracking-[0.25em] uppercase">
+              <h1 className="whitespace-nowrap font-display text-[34px] uppercase leading-none tracking-[0.25em] sm:text-5xl lg:text-7xl xl:text-8xl">
                 Ada Grace
               </h1>
-
-              <p className="mt-4 text-lg font-semibold">
-                Comfort. Community. Care.
-              </p>
-
-              <p className="mt-2 text-lg opacity-90">
+              <p className="mt-6 text-lg font-bold lg:text-2xl">Comfort. Community. Care.</p>
+              <a
+                href={MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 block text-lg hover:underline lg:text-xl"
+              >
                 855 Maplehill Avenue SE, Ada, MI 49301
-              </p>
+              </a>
             </div>
           </div>
 
-          {/* Button */}
-          <div className="mt-14 flex justify-center">
-            <button className="border border-white px-10 py-3 text-xs uppercase tracking-widest hover:bg-white hover:text-[#1a365d] transition">
+          <div className="mt-14 flex justify-center lg:mt-16">
+            <a
+              href="#contact"
+              className="bg-white px-10 py-3 text-xs font-bold lg:px-12 lg:py-4 lg:text-sm uppercase tracking-widest text-brown transition hover:bg-cream"
+            >
               Schedule a Tour
-            </button>
+            </a>
           </div>
-
         </div>
       </section>
-    </div>
+    </header>
   );
 }
