@@ -1,52 +1,42 @@
-import Image from 'next/image';
+import Image from "next/image";
 
-export default function AboutSection() {
+export default function CommunitySection() {
   return (
-    <section className="bg-[#B6D7E8] py-16 px-6 md:py-24 md:px-20">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-        
-        {/* Left Content Column */}
-        <div className="text-[#1a365d]">
-          <h2 className="text-5xl md:text-6xl font-serif tracking-tight mb-2">
-            ADA GRACE:
-          </h2>
-          <p className="text-3xl md:text-4xl font-bold text-white mb-6">
-            Comfort. Community. Care.
-          </p>
-          
-          <h3 className="text-2xl md:text-3xl font-bold mb-8 leading-tight">
+    <section id="about" aria-labelledby="about-heading" className="scroll-mt-4 bg-sky px-6 py-16 text-navy md:px-20 md:py-24">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-2">
+        <div>
+          <p className="mb-2 font-display text-5xl uppercase tracking-tight md:text-6xl">Ada Grace:</p>
+          <p className="mb-6 text-3xl font-bold text-white md:text-4xl">Comfort. Community. Care.</p>
+          <h2 id="about-heading" className="mb-8 text-2xl font-bold leading-tight text-royal md:text-3xl">
             We are your trusted Adult Foster Care (AFC) Home in Ada, Michigan!
-          </h3>
+          </h2>
 
-          <div className="space-y-6 text-lg leading-relaxed font-medium">
+          <div className="space-y-6 text-lg font-medium leading-relaxed">
             <p>
-              At <span className="font-bold">Ada Grace</span>, we believe every individual deserves a warm, 
-              welcoming environment where they feel safe, valued, and at home. 
-              Nestled in the heart of Ada, Michigan, our adult foster care home 
-              provides compassionate, personalized care for seniors and adults 
-              who need assistance with daily living while maintaining their dignity 
-              and independence.
+              At <strong>Ada Grace</strong>, we believe every individual deserves a warm, welcoming
+              environment where they feel safe, valued, and at home. Nestled in the heart of Ada,
+              Michigan, our adult foster care home provides compassionate, personalized care for
+              seniors and adults who need assistance with daily living while maintaining their
+              dignity and independence.
             </p>
-            
             <p>
-              Our home is <span className="font-bold">fully wheelchair accessible</span>, 
-              ensuring all residents can move comfortably and safely throughout the space. 
-              We are committed to providing an inclusive environment where everyone 
-              feels empowered and supported in their daily lives.
+              Our home is <strong>fully wheelchair accessible</strong>, ensuring all residents can
+              move comfortably and safely throughout the space. We are committed to providing an
+              inclusive environment where everyone feels empowered and supported in their daily
+              lives.
             </p>
           </div>
         </div>
 
-        {/* Right Image Column */}
-        <div className="relative h-[500px] w-full lg:h-[600px] shadow-2xl">
+        <div className="relative h-[500px] w-full shadow-2xl lg:h-[600px]">
           <Image
-            src="/images/uri_ifs___M_nHMb7CousAomFuRkksYDUFIsrcymFymO3gvzfg8VoYA.webp" // Replace with your image path
-            alt="Caregiver assisting senior resident"
+            src="/images/caregiver-with-senior-resident.webp"
+            alt="Caregiver helping a senior resident at Ada Grace adult foster care in Ada, Michigan"
             fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover object-center"
           />
         </div>
-
       </div>
     </section>
   );
